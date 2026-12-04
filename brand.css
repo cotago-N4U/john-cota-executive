@@ -1,0 +1,29 @@
+/* Shared brand tokens for cotago.co and portfolio.cotago.co.
+   Source of truth: shared/brand.css. Run scripts/sync-shared.sh after editing. */
+:root {
+  --ink: #0E1016;
+  --cyan: #1FB5FF;
+  --ultraviolet: #6A3DFF;
+  --pink: #FF3D8B;
+  --paper: #F4F6FA;
+
+  --logo-cyan: #25AAE1;
+  --logo-charcoal: #3A3A3C;
+  --logo-gray: #6D6E71;
+
+  --focus-ring: 3px solid var(--ultraviolet);
+}
+
+:focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: 3px;
+  box-shadow: 0 0 0 6px var(--paper);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
