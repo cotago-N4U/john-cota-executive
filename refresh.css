@@ -266,9 +266,9 @@ body { background: var(--paper); color: var(--ink); }
 }
 .partnership-scene .case-heading h1,
 .brand-scene .case-heading h1 {
-  max-width: 11ch;
+  max-width: 16ch;
   margin-bottom: clamp(1rem, 1.6vw, 1.5rem);
-  font-size: clamp(3.3rem, 5.5vw, 6rem);
+  font-size: clamp(3.3rem, 4.3vw, 5.3rem);
   line-height: .96;
   letter-spacing: -.067em;
   text-wrap: balance;
@@ -337,7 +337,7 @@ body { background: var(--paper); color: var(--ink); }
   .partnership-scene .case-heading,
   .brand-scene .case-heading { padding: 1rem .9rem 1.1rem; border-radius: 2px 15px 5px 2px; }
   .partnership-scene .case-heading h1,
-  .brand-scene .case-heading h1 { max-width: 12ch; font-size: clamp(2.9rem, 11.5vw, 4.4rem); line-height: .98; }
+  .brand-scene .case-heading h1 { max-width: 16ch; font-size: clamp(2.35rem, 10vw, 3.15rem); line-height: .98; }
   .cover-intro { max-width: 50ch; font-size: .98rem; }
   .cover-portrait { max-width: 500px; justify-self: center; }
   .portrait-mount { width: min(89%, 430px); }
