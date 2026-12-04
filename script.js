@@ -20,7 +20,7 @@ function showScene(route, { focus = true, restore = false } = {}) {
   document.body.dataset.scene = route;
   const active = document.getElementById(route);
   document.title = active.dataset.title;
-  const section = ['partnership', 'operations', 'brand'].includes(route) ? 'work' : route;
+  const section = ['partnership', 'operations', 'brand'].includes(route) ? 'work' : route === 'ai' ? 'practice' : route;
   document.querySelectorAll('[data-nav]').forEach(link => {
     if (link.dataset.nav === section) link.setAttribute('aria-current', 'page');
     else link.removeAttribute('aria-current');
@@ -59,6 +59,8 @@ window.addEventListener('hashchange', () => showScene(routeFromHash(), { restore
 document.body.dataset.enhanced = 'true';
 if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
 showScene(routeFromHash(), { focus: false });
+// In-page anchor on the home scene (not a scene itself): honor a direct visit to /#tour.
+if (location.hash === '#tour') document.getElementById('tour').scrollIntoView({ behavior: 'instant', block: 'start' });
 
 const perspectives = {
   brand: {
