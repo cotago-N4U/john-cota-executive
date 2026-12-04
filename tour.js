@@ -69,10 +69,22 @@ function initTour(root) {
     return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   }
 
+  // Where to scroll so a stop is fully readable and its links clear the fixed bar:
+  // centred when it fits, otherwise its bottom edge rests just above the bar.
+  function targetTop(beat) {
+    var box = beat.getBoundingClientRect();
+    var top = window.pageYOffset + box.top;
+    var bar = controls.getBoundingClientRect();
+    var clearance = window.innerHeight - bar.top + 12;
+    var y = top + box.height / 2 - window.innerHeight / 2;
+    var bottomLimit = top + box.height - (window.innerHeight - clearance);
+    return Math.max(0, Math.max(y, bottomLimit));
+  }
+
   next.addEventListener("click", function () {
     var behavior = reduced() ? "auto" : "smooth";
     if (current + 1 < beats.length) {
-      beats[current + 1].scrollIntoView({ behavior: behavior, block: "center" });
+      window.scrollTo({ top: targetTop(beats[current + 1]), behavior: behavior });
     } else if (end) {
       end.scrollIntoView({ behavior: behavior, block: "start" });
     }
@@ -81,13 +93,16 @@ function initTour(root) {
   show(0);
   update();
 
-  if ("IntersectionObserver" in window) {
-    var observer = new IntersectionObserver(update, { rootMargin: "-45% 0px -45% 0px", threshold: [0, 1] });
-    beats.forEach(function (beat) { observer.observe(beat); });
-    if (end) observer.observe(end);
-  } else {
-    window.addEventListener("scroll", update, { passive: true });
+  // A passive scroll listener (never prevents or redirects scrolling) keeps the
+  // active stop exact; an observer band narrower than the midpoint test lagged behind.
+  var queued = false;
+  function schedule() {
+    if (queued) return;
+    queued = true;
+    window.requestAnimationFrame(function () { queued = false; update(); });
   }
+  window.addEventListener("scroll", schedule, { passive: true });
+  window.addEventListener("resize", schedule);
 }
 
 initTour(document);

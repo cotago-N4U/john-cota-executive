@@ -115,3 +115,55 @@ def test_no_console_errors_while_touring():
     page.click(NEXT)
     page.wait_for_timeout(200)
     assert errors == []
+
+
+def _midpoint_beat(page):
+    return page.evaluate("""() => {
+      const m = innerHeight / 2, beats = [...document.querySelectorAll('.tour-beat')];
+      const i = beats.findIndex(b => { const r = b.getBoundingClientRect(); return r.top <= m && r.bottom > m; });
+      return i < 0 ? null : String(i + 1);
+    }""")
+
+
+def test_bar_appears_after_start_tour_with_normal_motion():
+    """Final-review I-1: the observer band was narrower than the midpoint test, so the bar stayed hidden on stop 1."""
+    for width, height in ((1440, 900), (390, 800)):
+        page, _ = open_page("main", "/", width, height, reduced_motion=False)
+        page.click("#start-tour")
+        page.wait_for_timeout(2500)
+        assert page.locator(BAR).is_visible(), (width, height)
+        assert _now(page) == _midpoint_beat(page)
+
+
+def test_progress_tracks_real_scrolling_step_by_step():
+    page, _ = open_page("main", "/", 1440, 900, reduced_motion=False)
+    page.evaluate("document.querySelector('.tour').scrollIntoView()")
+    page.mouse.move(700, 450)
+    wrong = []
+    for _ in range(40):
+        page.mouse.wheel(0, 150)
+        page.wait_for_timeout(120)
+        want = _midpoint_beat(page)
+        if want is not None and _now(page) != want:
+            wrong.append((want, _now(page)))
+    assert wrong == []
+
+
+def test_next_never_leaves_the_stop_link_under_the_bar_on_phones():
+    """Final-review I-2: the fixed bar sat on top of each stop's link after pressing Next."""
+    for width, height in ((390, 844), (360, 640), (320, 640)):
+        page, _ = open_page("main", "/", width, height, reduced_motion=True)
+        _into_tour(page)
+        for beat in ("operations", "brand", "practice"):
+            page.click(NEXT)
+            page.wait_for_timeout(250)
+            clear = page.evaluate("""(beat) => {
+              const bar = document.querySelector('.tour-controls').getBoundingClientRect();
+              const links = [...document.querySelector('[data-beat="' + beat + '"]').querySelectorAll('a')];
+              return links.map(a => { const r = a.getBoundingClientRect();
+                return {text: a.textContent.trim().slice(0, 20), visible: r.top >= 0 && r.bottom <= innerHeight,
+                        covered: r.bottom > bar.top && r.top < bar.bottom}; });
+            }""", beat)
+            assert clear, beat
+            for link in clear:
+                assert link["visible"] and not link["covered"], (width, height, beat, link)

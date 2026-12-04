@@ -194,3 +194,9 @@ body,body[data-scene=work]{background:var(--cool-white)}.work-scene{background:v
   .portrait-frame-contact{width:72px;margin-block:0}
   .portrait-frame-contact .portrait-ring{inset:-6px;border-width:3px}
 }
+
+/* Contrast fixes from the final review: small notes keep full opacity over the ultraviolet and pink scenes,
+   and cyan (2.45:1 on ultraviolet) gives way to paper there. */
+.operations-artifacts>header>.eyebrow{color:var(--paper)}
+.operations-artifacts>header h2 em{color:var(--paper);text-decoration:underline;text-decoration-color:var(--cyan);text-decoration-thickness:.06em;text-underline-offset:.12em}
+.source-note,.operations-artifact-note,.next-chapter-copy small,.artifact-status,.footer-center{opacity:1}
