@@ -10,3 +10,9 @@ V2_PREVIEW.md
 V3_PREVIEW.md
 PORTFOLIO_*.md
 portfolio-audit/
+portfolio/
+docs/
+tests/
+scripts/
+shared/
+.superpowers/
