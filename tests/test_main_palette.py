@@ -3,28 +3,10 @@ from pathlib import Path
 
 import pytest
 
-from conftest import REPO, contrast, open_page
+from conftest import JS_EFFECTIVE, REPO, contrast, hex_of as _hex, open_page
 
 LEGACY = ["#ff6845", "#ff684d", "#edf2a1", "#e8f29c", "#c73b1b", "#775106", "#772718"]
 SCENES = "work partnership operations brand practice ai about".split()
-
-JS_EFFECTIVE = """
-(sel) => {
-  const parse = c => { const m = c.match(/rgba?\\(([^)]+)\\)/); const p = m[1].split(',').map(Number); return {r:p[0],g:p[1],b:p[2],a:p.length>3?p[3]:1}; };
-  const el = document.querySelector(sel);
-  if (!el) return null;
-  let bg = null, n = el;
-  while (n) { const c = parse(getComputedStyle(n).backgroundColor); if (c.a > 0.95) { bg = c; break; } n = n.parentElement; }
-  if (!bg) bg = {r:255,g:255,b:255};
-  const fg = parse(getComputedStyle(el).color);
-  return {fg:[fg.r,fg.g,fg.b], bg:[bg.r,bg.g,bg.b]};
-}
-"""
-
-
-def _hex(rgb):
-    return "#%02X%02X%02X" % tuple(int(round(v)) for v in rgb)
-
 
 def test_no_legacy_hex():
     hits = []
