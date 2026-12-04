@@ -1,0 +1,22 @@
+/* Tour controls and motion. Static layout lives in styles.css.
+   Everything here is added by tour.js, so the page is complete without it. */
+.tour-controls{position:fixed;left:50%;bottom:max(16px,env(safe-area-inset-bottom));z-index:40;display:flex;align-items:center;gap:18px;width:min(560px,calc(100% - 24px));padding:10px 10px 10px 22px;border-radius:999px;background:var(--ink);color:var(--paper);box-shadow:0 10px 30px rgba(14,16,22,.28);transform:translateX(-50%)}
+.tour-controls:not([data-visible]){visibility:hidden;opacity:0;pointer-events:none}
+.tour-rail{position:relative;flex:1 1 auto;min-width:48px;height:4px;border-radius:2px;background:rgba(244,246,250,.28);overflow:hidden}
+.tour-rail-fill{position:absolute;inset:0;border-radius:2px;background:var(--cyan);transform:scaleX(.25);transform-origin:left center}
+.tour-rail[aria-valuenow="2"] .tour-rail-fill{transform:scaleX(.5)}
+.tour-rail[aria-valuenow="3"] .tour-rail-fill{transform:scaleX(.75)}
+.tour-rail[aria-valuenow="4"] .tour-rail-fill{transform:scaleX(1)}
+.tour-next{flex:0 0 auto;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 20px;border:0;border-radius:999px;background:var(--cyan);color:var(--ink);font:600 15px/1 var(--display);letter-spacing:-.01em;cursor:pointer}
+.tour-next::after{content:"↓";font-weight:500}
+.tour-next:hover{background:var(--paper)}
+@media (max-width:520px){
+  .tour-controls{gap:12px;padding-left:16px}
+  .tour-next{padding:0 16px;font-size:14px}
+}
+@media (prefers-reduced-motion:no-preference){
+  .tour-controls{transition:opacity .25s ease,visibility .25s}
+  .tour-rail-fill{transition:transform .45s cubic-bezier(.2,.7,.2,1)}
+  .tour-ready .tour-beat .tour-visual{transform:scale(.965);transform-origin:center;transition:transform .55s cubic-bezier(.2,.7,.2,1)}
+  .tour-ready .tour-beat[data-active] .tour-visual{transform:none}
+}
