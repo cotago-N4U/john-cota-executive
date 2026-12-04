@@ -356,3 +356,171 @@ body { background: var(--paper); color: var(--ink); }
   .cover-portrait .portrait-mount::before, .portrait-stroke, .itinerary li a, .case-plate, .exhibit, .contact-block { border: 1px solid CanvasText; }
   .cover-copy h1 em { color: LinkText; }
 }
+
+/* Feedback follow-up: make the case openings and story paths unmistakable. */
+.partnership-scene .case-opening,
+.brand-scene .case-opening { align-items: start; }
+.partnership-scene .case-heading,
+.brand-scene .case-heading {
+  position: relative;
+  align-self: start;
+  width: min(100%, 52rem);
+  padding: clamp(1.15rem, 2vw, 1.75rem);
+  border: 1px solid #ffffffdc;
+  border-left: 5px solid #229fc5;
+  border-radius: 3px 22px 6px 3px;
+  background:
+    radial-gradient(ellipse at 100% 0, #dff7ffb8 0, transparent 48%),
+    linear-gradient(140deg, #ffffffef, #f7faffeb);
+  box-shadow: 0 22px 48px -34px #122a50aa, inset 0 1px #fff;
+  backdrop-filter: blur(14px);
+}
+.brand-scene .case-heading { border-left-color: #6859de; }
+.partnership-scene .case-heading .eyebrow,
+.brand-scene .case-heading .eyebrow {
+  display: inline-flex;
+  max-width: 100%;
+  margin: 0 0 1rem;
+  padding: .4rem .7rem;
+  border: 1px solid #becde2;
+  border-radius: 999px;
+  background: #f5f8fd;
+  color: #35517e;
+  font-size: .66rem;
+  font-weight: 600;
+  letter-spacing: .055em;
+  line-height: 1.35;
+}
+.partnership-scene .case-heading h1,
+.brand-scene .case-heading h1 {
+  width: 100%;
+  max-width: none;
+  margin: 0 0 clamp(1rem, 1.6vw, 1.35rem);
+  font-size: clamp(3rem, 4.5vw, 4.75rem);
+  line-height: .96;
+  letter-spacing: -.066em;
+  text-wrap: balance;
+}
+.brand-scene .case-heading h1 { max-width: 14ch; }
+.partnership-scene .case-lead,
+.brand-scene .case-lead {
+  max-width: 52ch;
+  margin: 0 0 1rem;
+  color: #344760;
+  font-size: clamp(1rem, 1.15vw, 1.08rem);
+  line-height: 1.7;
+}
+.partnership-scene .case-heading .role-line,
+.brand-scene .case-heading .role-line { display: grid; gap: .45rem; margin-top: 1.1rem; }
+.partnership-scene .case-heading .role-line > div,
+.brand-scene .case-heading .role-line > div {
+  display: grid;
+  grid-template-columns: minmax(5.75rem, .34fr) minmax(0, 1fr);
+  gap: .35rem 1rem;
+  align-items: baseline;
+  padding: .68rem .78rem;
+  border: 1px solid #d5e0ec;
+  border-radius: 10px;
+  background: #ffffffa8;
+}
+.partnership-scene .case-heading .role-line dt,
+.brand-scene .case-heading .role-line dt { color: #35568b; font-weight: 650; }
+.partnership-scene .case-heading .role-line dd,
+.brand-scene .case-heading .role-line dd { margin: 0; color: #34465f; line-height: 1.45; }
+
+/* Treat the home-page case list as a visible sequence of choices. */
+.itinerary > h2 {
+  margin: 0 0 1.35rem;
+  color: #142746;
+  font-family: var(--display);
+  font-size: clamp(1.65rem, 2.35vw, 2.1rem);
+  font-weight: 650;
+  letter-spacing: -.045em;
+  line-height: 1.1;
+  text-transform: none;
+}
+.itinerary ol { gap: clamp(.75rem, 1.25vw, 1.1rem); }
+.itinerary li a {
+  min-height: 205px;
+  gap: .65rem;
+  padding: clamp(1.2rem, 1.9vw, 1.55rem);
+  padding-right: 4.2rem;
+  border-color: #aebfd5;
+  border-radius: 17px 17px 6px 17px;
+  background: linear-gradient(145deg, #fff, #eef4fb);
+  box-shadow: 0 17px 38px -30px #142c55aa, inset 0 1px #fff;
+}
+.itinerary li a::before { width: 5px; background: linear-gradient(#21b5d8, #6358dc); }
+.itinerary li a:hover {
+  transform: translateY(-3px);
+  border-color: #6087d5;
+  box-shadow: 0 22px 40px -30px #193f81aa, inset 0 1px #fff;
+}
+.itinerary li .micro { color: #2f4d7b; font-size: .72rem; font-weight: 650; letter-spacing: .035em; }
+.itinerary li strong { color: #142440; font-size: clamp(1.5rem, 1.95vw, 1.85rem); }
+.itinerary li a > span:nth-of-type(2) { color: #394c69; font-size: .96rem; line-height: 1.55; }
+.itinerary-arrow {
+  display: grid;
+  width: 2.55rem;
+  height: 2.55rem;
+  place-items: center;
+  border: 1px solid #9eafd0;
+  border-radius: 50%;
+  background: linear-gradient(145deg, #edf3ff, #e0f6fb);
+  color: #214fae;
+  font-size: 1.35rem;
+}
+.itinerary li a:hover .itinerary-arrow { border-color: #4d73ce; background: #e2ebff; }
+.itinerary li a:focus-visible { outline: 3px solid #235bd1; outline-offset: 4px; }
+
+/* Give the chapter handoff a clear, high-contrast call to continue. */
+.next-stop > a {
+  border-color: #294f90;
+  background: linear-gradient(112deg, #101b33, #173a70 64%, #2759a5);
+  box-shadow: inset 0 1px #ffffff2b, 0 18px 36px -28px #06132db8;
+}
+.next-stop > a:hover { transform: translateY(-2px); border-color: #69d9e9; background: linear-gradient(112deg, #132344, #1c4a8b 64%, #2d68bc); }
+.next-stop > a:focus-visible { outline: 3px solid #78d9eb; outline-offset: 4px; }
+.next-stop .micro { color: #a8edf6; font-size: .72rem; font-weight: 700; letter-spacing: .045em; }
+.next-stop strong { color: #fff; font-size: clamp(1.4rem, 1.9vw, 1.7rem); }
+.next-description { color: #edf4ff; font-size: .92rem; font-weight: 500; line-height: 1.5; }
+.next-arrow {
+  display: grid;
+  width: 2.8rem;
+  height: 2.8rem;
+  place-items: center;
+  border: 1px solid #b5eff6;
+  border-radius: 50%;
+  background: #a9efff;
+  color: #102044;
+  font-size: 1.5rem;
+}
+@media (max-width: 980px) {
+  .partnership-scene .case-opening,
+  .brand-scene .case-opening { grid-template-columns: minmax(0, 1fr); gap: 1.3rem; }
+  .partnership-scene .case-plate,
+  .brand-scene .case-plate { width: min(100%, 52rem); justify-self: end; }
+  .itinerary ol { grid-template-columns: minmax(0, 1fr); }
+  .itinerary li a { min-height: 0; }
+  .next-stop > a { grid-template-columns: minmax(0, 1fr) auto; gap: .35rem .8rem; }
+  .next-stop .micro, .next-stop strong, .next-description { grid-column: 1; }
+  .next-arrow { grid-column: 2; grid-row: 1 / span 3; }
+}
+@media (max-width: 680px) {
+  .partnership-scene .case-heading,
+  .brand-scene .case-heading { padding: 1rem .9rem 1.1rem; border-radius: 3px 16px 5px 3px; }
+  .partnership-scene .case-heading h1,
+  .brand-scene .case-heading h1 { font-size: clamp(2.35rem, 9.5vw, 3.35rem); line-height: .98; }
+  .brand-scene .case-heading h1 { max-width: 17ch; }
+  .partnership-scene .case-heading .role-line > div,
+  .brand-scene .case-heading .role-line > div { grid-template-columns: minmax(4.5rem, .35fr) minmax(0, 1fr); gap: .3rem .75rem; }
+}
+@media (forced-colors: active) {
+  .partnership-scene .case-heading,
+  .brand-scene .case-heading,
+  .itinerary li a,
+  .next-stop > a { border: 1px solid CanvasText; background: Canvas; color: CanvasText; box-shadow: none; backdrop-filter: none; }
+  .itinerary li a::before { background: CanvasText; }
+  .itinerary li .micro, .itinerary li strong, .itinerary li a > span:nth-of-type(2),
+  .itinerary-arrow, .next-stop .micro, .next-stop strong, .next-description, .next-arrow { color: CanvasText; }
+}
