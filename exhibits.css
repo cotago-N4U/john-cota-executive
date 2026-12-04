@@ -66,3 +66,29 @@
 @media (prefers-reduced-motion:no-preference){
   .wall-ready .artwork figcaption{transition:opacity .25s ease,transform .25s ease}
 }
+
+/* One language, many expressions: flip-through */
+.flip-steps{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 22px;counter-reset:step}
+.flip-steps button{counter-increment:step;display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 18px 0 12px;border:1px solid var(--ink);border-radius:999px;background:transparent;color:var(--ink);font:500 14px/1 var(--display);letter-spacing:-.01em;cursor:pointer}
+.flip-steps button::before{content:counter(step,decimal-leading-zero);font:500 10px/1 var(--mono);letter-spacing:.06em;color:var(--ultraviolet)}
+.flip-steps button:hover{background:var(--paper)}
+.flip-steps button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+.flip-steps button[aria-pressed="true"]::before{color:var(--cyan)}
+.brand-artifact-track.flip-ready{display:block;overflow:visible;padding-bottom:0}
+.flip-ready .brand-artifact{display:none;padding-top:0;scroll-snap-align:none}
+.flip-ready .brand-artifact[data-current]{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,.7fr);gap:clamp(20px,4vw,56px);align-items:end}
+.flip-ready .brand-artifact img{aspect-ratio:auto;height:auto;max-height:min(70vh,560px);width:100%;object-fit:contain;object-position:left bottom;transform:none}
+.flip-ready .brand-artifact:hover img{transform:none;box-shadow:7px 7px 0 rgba(18,20,26,.12)}
+.flip-ready .brand-artifact figcaption{padding:0 0 6px;gap:8px}
+.flip-ready .brand-artifact figcaption .micro{font-size:11px}
+.flip-ready .brand-artifact figcaption strong{font-size:clamp(24px,2.6vw,38px);line-height:1.08;letter-spacing:-.03em}
+.flip-ready .brand-artifact figcaption>span:last-child{font-size:14px;opacity:.78}
+@media (max-width:760px){
+  .flip-steps{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:-20px;padding-inline:20px}
+  .flip-steps button{flex:0 0 auto}
+  .flip-ready .brand-artifact[data-current]{grid-template-columns:1fr;gap:16px}
+}
+@media (prefers-reduced-motion:no-preference){
+  .flip-ready .brand-artifact[data-current]{animation:page-in .5s cubic-bezier(.2,.7,.2,1)}
+  @keyframes page-in{from{opacity:0;transform:perspective(1200px) rotateY(-10deg) translateX(24px)}to{opacity:1;transform:none}}
+}

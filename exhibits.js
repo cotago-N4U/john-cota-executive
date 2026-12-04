@@ -113,11 +113,63 @@ function initStudioWall(root) {
   Array.prototype.forEach.call(works, function (work) { work.tabIndex = 0; });
 }
 
+/* One language, many expressions: a flip-through of the brand guide
+   excerpts. The five real figures stay in the page; buttons choose which
+   one is showing. */
+function initFlipThrough(root) {
+  var pages = Array.prototype.slice.call(root.querySelectorAll(".brand-artifact"));
+  if (pages.length < 2) return;
+
+  var bar = document.createElement("div");
+  bar.className = "flip-steps";
+  bar.setAttribute("role", "group");
+  bar.setAttribute("aria-label", "Brand guide excerpts");
+
+  var buttons = pages.map(function (page, i) {
+    var label = page.querySelector("figcaption .micro");
+    var name = label ? label.textContent.split("/").pop().trim() : "Step " + (i + 1);
+    var button = document.createElement("button");
+    button.type = "button";
+    button.textContent = name;
+    button.addEventListener("click", function () { show(i); });
+    bar.appendChild(button);
+    return button;
+  });
+
+  function show(index) {
+    pages.forEach(function (page, i) {
+      if (i === index) page.setAttribute("data-current", "");
+      else page.removeAttribute("data-current");
+      buttons[i].setAttribute("aria-pressed", i === index ? "true" : "false");
+    });
+  }
+
+  bar.addEventListener("keydown", function (event) {
+    var current = buttons.indexOf(document.activeElement);
+    if (current < 0) return;
+    var next = null;
+    if (event.key === "ArrowRight") next = (current + 1) % buttons.length;
+    else if (event.key === "ArrowLeft") next = (current - 1 + buttons.length) % buttons.length;
+    else if (event.key === "Home") next = 0;
+    else if (event.key === "End") next = buttons.length - 1;
+    if (next === null) return;
+    event.preventDefault();
+    show(next);
+    buttons[next].focus();
+  });
+
+  root.insertAdjacentElement("beforebegin", bar);
+  root.classList.add("flip-ready");
+  show(0);
+}
+
 function initExhibits() {
   var sheet = document.querySelector(".photo-mosaic");
   if (sheet) initContactSheet(sheet);
   var wall = document.querySelector(".handmade-gallery");
   if (wall) initStudioWall(wall);
+  var guide = document.querySelector(".brand-artifact-track");
+  if (guide) initFlipThrough(guide);
 }
 
 initExhibits();
