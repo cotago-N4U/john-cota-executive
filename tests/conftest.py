@@ -45,10 +45,17 @@ def _handler(root: Path):
     return partial(Handler, directory=str(root))
 
 
+class _QuietServer(ThreadingHTTPServer):
+    daemon_threads = True
+
+    def handle_error(self, request, client_address):  # browsers abort media streams; not an error
+        pass
+
+
 def server_url(site: str) -> str:
     if site not in _servers:
         root = SITE_ROOTS[site]
-        srv = ThreadingHTTPServer(("127.0.0.1", 0), _handler(root))
+        srv = _QuietServer(("127.0.0.1", 0), _handler(root))
         threading.Thread(target=srv.serve_forever, daemon=True).start()
         _servers[site] = srv
     return f"http://127.0.0.1:{_servers[site].server_address[1]}"
