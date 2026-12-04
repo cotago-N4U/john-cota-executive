@@ -104,9 +104,20 @@ function initContactSheet(root) {
   paintProgress();
 }
 
+/* Made by hand: a studio wall. Each work is reachable by keyboard; its
+   title, medium and year show on hover and while it holds focus. */
+function initStudioWall(root) {
+  var works = root.querySelectorAll("figure");
+  if (!works.length) return;
+  root.classList.add("wall-ready");
+  Array.prototype.forEach.call(works, function (work) { work.tabIndex = 0; });
+}
+
 function initExhibits() {
   var sheet = document.querySelector(".photo-mosaic");
   if (sheet) initContactSheet(sheet);
+  var wall = document.querySelector(".handmade-gallery");
+  if (wall) initStudioWall(wall);
 }
 
 initExhibits();

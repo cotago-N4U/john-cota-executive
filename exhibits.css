@@ -20,3 +20,49 @@
 @media (prefers-reduced-motion:no-preference){
   .sheet-rail span{transition:transform .2s linear}
 }
+
+/* Made by hand: studio wall */
+.handmade{background:color-mix(in srgb,var(--ink) 7%,var(--paper))}
+.handmade-gallery.wall-ready{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:28px 22px;align-items:start;padding-top:34px;border-top:1px solid rgba(14,16,22,.22)}
+.wall-ready .artwork{position:relative;padding-top:0;outline-offset:6px}
+.wall-ready .artwork::before{content:"";position:absolute;z-index:2;top:-24px;left:50%;width:1px;height:24px;background:rgba(14,16,22,.45)}
+.wall-ready .artwork::after{content:"";position:absolute;z-index:2;top:-29px;left:50%;width:7px;height:7px;margin-left:-3px;border-radius:50%;background:var(--ink)}
+.wall-ready .artwork figcaption{padding-top:24px}
+.wall-ready .artwork:nth-child(1){grid-column:1/span 3}
+.wall-ready .artwork:nth-child(2){grid-column:4/span 3;margin-top:54px}
+.wall-ready .artwork:nth-child(3){grid-column:7/span 2;margin-top:14px}
+.wall-ready .artwork:nth-child(4){grid-column:9/span 2;margin-top:78px}
+.wall-ready .artwork:nth-child(5){grid-column:11/span 2;margin-top:0}
+.wall-ready .artwork:nth-child(1) img{height:clamp(260px,27vw,420px)}
+.wall-ready .artwork:nth-child(2) img{height:clamp(220px,22vw,340px)}
+.wall-ready .artwork:nth-child(3) img{height:clamp(170px,17vw,260px)}
+.wall-ready .artwork:nth-child(4) img{height:clamp(200px,20vw,310px)}
+.wall-ready .artwork:nth-child(5) img{height:clamp(240px,25vw,380px)}
+.wall-ready .artwork:focus-visible{outline:var(--focus-ring)}
+.wall-ready .artwork:focus-visible .artwork-frame{box-shadow:12px 15px 0 rgba(106,61,255,.28)}
+@media (hover:hover){
+  .wall-ready .artwork figcaption{opacity:0;transform:translateY(6px)}
+  .wall-ready .artwork:hover figcaption,.wall-ready .artwork:focus figcaption,.wall-ready .artwork:focus-within figcaption{opacity:1;transform:none}
+}
+.wall-ready .artwork figcaption span{color:var(--ink)}
+@media (max-width:1050px){
+  .handmade-gallery.wall-ready{grid-template-columns:repeat(6,minmax(0,1fr))}
+  .wall-ready .artwork:nth-child(n){grid-column:auto/span 2;margin-top:0}
+  .wall-ready .artwork:nth-child(even){margin-top:34px}
+  .wall-ready .artwork:nth-child(n) img{height:clamp(220px,34vw,340px)}
+}
+@media (max-width:760px){
+  .handmade-gallery.wall-ready{grid-template-columns:repeat(2,minmax(0,1fr));gap:30px 14px}
+  .wall-ready .artwork:nth-child(n){grid-column:auto}
+  .wall-ready .artwork:nth-child(5){grid-column:1/-1;width:calc(50% - 7px);justify-self:center;margin-top:0}
+  .wall-ready .artwork:nth-child(n) img{height:240px}
+}
+@media (max-width:380px){
+  .handmade-gallery.wall-ready{grid-template-columns:1fr}
+  .wall-ready .artwork:nth-child(even){margin-top:0}
+  .wall-ready .artwork:nth-child(5){width:auto}
+  .wall-ready .artwork:nth-child(n) img{height:auto;max-height:430px}
+}
+@media (prefers-reduced-motion:no-preference){
+  .wall-ready .artwork figcaption{transition:opacity .25s ease,transform .25s ease}
+}
