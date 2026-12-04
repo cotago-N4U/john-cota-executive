@@ -1,0 +1,22 @@
+/* Exhibits. Rules here apply only once exhibits.js adds its ready classes,
+   so the page keeps its plain layouts without scripting. */
+
+/* Community, observed: contact sheet */
+.photo-mosaic.sheet-ready{display:flex;gap:10px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scrollbar-width:none;padding-block:30px 6px;counter-reset:frame;cursor:grab;user-select:none;-webkit-user-select:none}
+.photo-mosaic.sheet-ready::-webkit-scrollbar{display:none}
+.photo-mosaic.sheet-ready.is-dragging{cursor:grabbing;scroll-snap-type:none}
+.sheet-ready .photo-tile{flex:0 0 clamp(230px,24vw,330px);height:clamp(300px,32vw,440px);scroll-snap-align:center;outline-offset:4px;counter-increment:frame}
+.sheet-ready .photo-tile.photo-wide{flex-basis:clamp(300px,36vw,500px)}
+.sheet-ready .photo-tile img{-webkit-user-drag:none;pointer-events:none}
+.sheet-ready .photo-tile::before{content:counter(frame,decimal-leading-zero);position:absolute;z-index:1;top:0;left:0;padding:6px 9px;font:500 10px/1 var(--mono);letter-spacing:.08em;color:var(--ink);background:var(--cyan)}
+.sheet-ready .photo-tile:focus-visible{outline:var(--focus-ring);box-shadow:0 0 0 7px var(--paper)}
+.sheet-rail{position:relative;height:3px;margin-top:18px;background:rgba(244,246,250,.28);overflow:hidden}
+.sheet-rail span{position:absolute;inset:0;background:var(--cyan);transform:scaleX(var(--sheet-progress,0));transform-origin:left center}
+.sheet-hint{margin:10px 0 0;font:500 10px/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:rgba(244,246,250,.72)}
+@media (max-width:760px){
+  .sheet-ready .photo-tile{flex-basis:72vw;height:min(92vw,420px)}
+  .sheet-ready .photo-tile.photo-wide{flex-basis:86vw}
+}
+@media (prefers-reduced-motion:no-preference){
+  .sheet-rail span{transition:transform .2s linear}
+}
