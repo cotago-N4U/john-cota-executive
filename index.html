@@ -1,3 +1,6 @@
+Warning: truncated output (original token count: 14030)
+Total output lines: 459
+
 <!doctype html>
 <html lang="en">
 <head>
@@ -85,11 +88,14 @@
         </div>
       </div>
       <section class="shell itinerary" aria-labelledby="case-studies-title">
-        <h2 class="eyebrow" id="case-studies-title">Inside the case studies</h2>
+        <header class="itinerary-heading">
+          <div><p class="eyebrow">A guided tour</p><h2 id="case-studies-title">Inside the case studies</h2></div>
+          <p>Choose a case study to explore</p>
+        </header>
         <ol role="list">
-          <li><a href="#partnership"><span class="micro">01 / Partnership</span><strong>Common ground</strong><span>A joint identity for community centers.</span><span class="itinerary-arrow" aria-hidden="true">↘</span></a></li>
-          <li><a href="#operations"><span class="micro">02 / Creative operations</span><strong>Work in motion</strong><span>How a brief makes it to production.</span><span class="itinerary-arrow" aria-hidden="true">↘</span></a></li>
-          <li><a href="#brand"><span class="micro">03 / Brand standards</span><strong>Built to hold</strong><span>One brand across a portfolio of products.</span><span class="itinerary-arrow" aria-hidden="true">↘</span></a></li>
+          <li><a href="#partnership"><span class="micro">01 / Partnership</span><strong>Common ground</strong><span>A joint identity for community centers.</span><span class="itinerary-action">Explore case study <span aria-hidden="true">↗</span></span><span class="itinerary-arrow" aria-hidden="true">↘</span></a></li>
+          <li><a href="#operations"><span class="micro">02 / Creative operations</span><strong>Work in motion</strong><span>How a brief makes it to production.</span><span class="itinerary-action">Explore case study <span aria-hidden="true">↗</span></span><span class="itinerary-arrow" aria-hidden="true">↘</span></a></li>
+          <li><a href="#brand"><span class="micro">03 / Brand standards</span><strong>Built to hold</strong><span>One brand across a portfolio of products.</span><span class="itinerary-action">Explore case study <span aria-hidden="true">↗</span></span><span class="itinerary-arrow" aria-hidden="true">↘</span></a></li>
         </ol>
       </section>
     </section>
@@ -166,7 +172,7 @@
           <div class="exhibit-foot"><p>From my independent photography practice.</p><a class="exhibit-follow" href="https://www.instagram.com/cota_go/">More photography on Instagram ↗</a></div>
         </section>
       <nav class="next-stop shell" aria-label="Continue the guided tour">
-          <a href="#operations"><span class="micro">Up next · 02 / 06</span><strong>Work in motion</strong><span class="next-description">Inside the creative workflow</span><span class="next-arrow" aria-hidden="true">→</span></a>
+          <a href="#operations"><span class="micro">Up next · 02 / 06</span><strong>Work in motion</strong><span class="next-description">Inside the creative workflow<span class="next-action">Open next chapter</span></span><span class="next-arrow" aria-hidden="true">→</span></a>
         </nav>
     </section>
 
@@ -198,97 +204,9 @@
 
     <svg class="workflow-diagram" viewBox="0 0 920 248" role="img" aria-labelledby="workflow-diagram-title workflow-diagram-description">
       <title id="workflow-diagram-title">Design request routes</title>
-      <desc id="workflow-diagram-description">The main route goes from Podio through assignment, draft review and print release to project close. An external designer adds an estimate check before design. Revisions loop back to draft review. A change in project specifications sends the requester back to Podio.</desc>
-      <defs>
-        <marker id="workflow-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-          <path d="M1 1 7 4 1 7" fill="none" stroke="context-stroke" stroke-linecap="round" stroke-linejoin="round"/>
-        </marker>
-      </defs>
-      <path class="workflow-main-line" d="M92 129H842" marker-end="url(#workflow-arrow)"/>
-      <g class="workflow-spur workflow-spur-vendor">
-        <path d="M276 129C326 129 310 50 360 50C409 50 391 129 432 129" marker-end="url(#workflow-arrow)"/>
-        <text x="360" y="30">Estimate check</text>
-      </g>
-      <g class="workflow-spur workflow-spur-revision">
-        <path d="M460 129C493 129 495 50 545 50C607 50 603 113 551 107C520 103 507 111 469 126" marker-end="url(#workflow-arrow)"/>
-        <text x="548" y="30">Revision loop</text>
-      </g>
-      <g class="workflow-spur workflow-spur-scope">
-        <path d="M527 129C570 129 570 211 521 211H94C28 211 12 172 25 150C34 132 57 129 84 129" marker-end="url(#workflow-arrow)"/>
-        <text x="312" y="234">Specification change → new request</text>
-      </g>
-      <g class="workflow-stops">
-        <circle cx="92" cy="129" r="7"/><text x="92" y="158">Request in Podio</text>
-        <circle cx="276" cy="129" r="7"/><text x="276" y="158">Assign and log</text>
-        <circle cx="460" cy="129" r="7"/><text x="460" y="158">Review drafts</text>
-        <circle cx="644" cy="129" r="7"/><text x="644" y="158">Release to printer</text>
-        <circle cx="828" cy="129" r="7"/><text x="828" y="158">Close project</text>
-      </g>
-    </svg>
-    <ol class="workflow-compact-route" aria-label="Design request route" role="list">
-      <li>Request in Podio <span data-workflow-spur="scope">↩ New request</span></li>
-      <li>Assign and log <span data-workflow-spur="vendor">↗ Estimate check</span></li>
-      <li>Review drafts <span data-workflow-spur="revision">↻ Revision loop</span></li>
-      <li>Release to printer</li>
-      <li>Close project</li>
-    </ol>
-
-    <div class="workflow-scenario-details" aria-live="polite">
-      <article class="workflow-scenario" data-workflow-panel="standard">
-        <p class="workflow-scenario-label">Standard request</p>
-        <h5>Give the work an owner and a record.</h5>
-        <dl>
-          <div><dt>Intake and assignment</dt><dd>For new work, the diagram recommends consulting John before submission. John contacts the requester to clarify details or suggest changes when needed. He assigns the designer and updates the design log.</dd></div>
-          <div><dt>Design review</dt><dd>The specialist supplies assets and works directly with the designer. The specialist or project manager reviews the draft. John provides design direction and overall design approval.</dd></div>
-          <div><dt>Print handoff</dt><dd>Design waits for print instructions, uploads files to the designated printer, then sends the production manager and specialist a PDF sample and file link before closing the project.</dd></div>
-        </dl>
-      </article>
-      <article class="workflow-scenario" data-workflow-panel="vendor">
-        <p class="workflow-scenario-label">External designer</p>
-        <h5>Review the estimate before design begins.</h5>
-        <dl>
-          <div><dt>Who decides</dt><dd>John requests and verifies the vendor’s estimate, then approves it or asks for an adjustment.</dd></div>
-          <div><dt>What gets recorded</dt><dd>John shares the project log with the vendor and records the estimate in the log.</dd></div>
-          <div><dt>Where it rejoins</dt><dd>The designer contacts the project specialist if the specialist has not reached out. This is where the external and internal routes rejoin.</dd></div>
-        </dl>
-      </article>
-      <article class="workflow-scenario" data-workflow-panel="revision">
-        <p class="workflow-scenario-label">Draft needs revisions</p>
-        <h5>Keep review, language routing and release distinct.</h5>
-        <dl>
-          <div><dt>What loops</dt><dd>The designer sends second, third and final drafts as needed. A draft can be approved at any of those review points.</dd></div>
-          <div><dt>Where language work goes</dt><dd>The diagram shows layouts for threshold languages on the revision path. It directs that draft to the team labeled C&amp;L.</dd></div>
-          <div><dt>When print starts</dt><dd>John provides overall design approval. After approval, Design waits for print instructions before preparing files for the vendor.</dd></div>
-        </dl>
-      </article>
-      <article class="workflow-scenario" data-workflow-panel="scope">
-        <p class="workflow-scenario-label">Specs change midstream</p>
-        <h5>Open a new request when the specifications change.</h5>
-        <dl>
-          <div><dt>New specifications</dt><dd>The requester submits a new graphic design request in Podio.</dd></div>
-          <div><dt>Content change</dt><dd>John checks whether the change fits the existing specs. If an adjustment is possible, he works with the production manager and specialist to verify it.</dd></div>
-          <div><dt>Rush request</dt><dd>John checks whether the requested date is achievable. He adjusts it or proposes alternatives.</dd></div>
-        </dl>
-      </article>
-    </div>
-  </div>
-
-  <details class="workflow-escalations">
-    <summary>Who handles questions and service issues?</summary>
-    <dl>
-      <div><dt>Assigned designer</dt><dd>Questions that leave the project specifications intact.</dd></div>
-      <div><dt>John Cota</dt><dd>Project changes, concepts, general questions and service concerns, including prepress or technical issues.</dd></div>
-      <div><dt>Podio</dt><dd>The documented intake channel. The original workflow warns that verbal or indirect requests make it harder to hold the team accountable.</dd></div>
-    </dl>
-  </details>
-  <footer class="workflow-footer">
-    <span>Recreated from the archived L.A. Care process diagram</span>
-    <a href="assets/operations/graphic-workflow.jpg">View original diagram <span aria-hidden="true">↗</span></a>
-  </footer>
-</section><aside class="request-router" aria-label="Reconstruction of the archived request routing structure"><span class="micro">02 / The front door</span><h3>Start with<br>the right request.</h3><div class="router-stat"><strong>12</strong><span>documented request types</span></div><div class="router-audiences"><span>Members</span><span>Providers</span><span>Public</span><span>Internal</span></div><p>The archived submission interface routed work by request type and target audience before the appropriate form was completed.</p><span class="artifact-status micro">Interface structure reconstructed from the preserved form</span></aside></div><p class="source-note operations-artifact-note">Sources: archived Graphic Design Workflow and Podio Submission Form. The workflow map and request router reconstruct the documented process and form structure.</p></section>
-      <div class="case-body shell"><div class="case-argument"><h2>Make the handoffs<br><em>part of the idea.</em></h2><p>Creative Services managed Podio as a centralized workflow for intake, collaboration, regulatory review, approvals and production. It connected business partners, compliance, legal, translation, accessibility and vendors with creative delivery.</p><p>Standardized routing made ownership, revisions and documentation part of the work. Policies, forms and training materials made the model repeatable.</p><a class="text-link" href="#practice">Try the three perspectives <span aria-hidden="true">↗</span></a></div><div class="case-evidence"><p class="eyebrow">What the structure supported</p><ol class="practice-list"><li><span>01</span><div><h3>A clearer beginning</h3><p>Request forms captured scope and requirements.</p></div></li><li><span>02</span><div><h3>A visible middle</h3><p>Routing, review and revision control connected the contributors.</p></div></li><li><span>03</span><div><h3>A dependable handoff</h3><p>Documented approvals connected decisions to production.</p></div></li></ol><p class="source-note">Source: Creative Services policies, request forms and workflow diagrams. Artwork is an explanatory reconstruction, not the historic Podio interface.</p></div></div>
+      <desc id="workflow-diagram-description">The main route goes from Podio through assignment, draft review and print release to project close. An external desig…2030 tokens truncated….</p></div></li><li><span>03</span><div><h3>A dependable handoff</h3><p>Documented approvals connected decisions to production.</p></div></li></ol><p class="source-note">Source: Creative Services policies, request forms and workflow diagrams. Artwork is an explanatory reconstruction, not the historic Podio interface.</p></div></div>
       <nav class="next-stop shell" aria-label="Continue the guided tour">
-          <a href="#brand"><span class="micro">Up next · 03 / 06</span><strong>Built to hold</strong><span class="next-description">The enterprise brand system</span><span class="next-arrow" aria-hidden="true">→</span></a>
+          <a href="#brand"><span class="micro">Up next · 03 / 06</span><strong>Built to hold</strong><span class="next-description">The enterprise brand system<span class="next-action">Open next chapter</span></span><span class="next-arrow" aria-hidden="true">→</span></a>
         </nav>
     </section>
 
@@ -331,7 +249,7 @@
           <div class="exhibit-foot"><p>Excerpts from the L.A. Care Health Plan Branding Standards &amp; Marketing Style Guide. My role was brand and creative leadership across the organization.</p></div>
         </section>
       <nav class="next-stop shell" aria-label="Continue the guided tour">
-          <a href="#practice"><span class="micro">Up next · 04 / 06</span><strong>How I think</strong><span class="next-description">Brand, people and operations</span><span class="next-arrow" aria-hidden="true">→</span></a>
+          <a href="#practice"><span class="micro">Up next · 04 / 06</span><strong>How I think</strong><span class="next-description">Brand, people and operations<span class="next-action">Open next chapter</span></span><span class="next-arrow" aria-hidden="true">→</span></a>
         </nav>
     </section>
 
@@ -367,7 +285,7 @@
           </div>
           <div class="exhibit-foot"><p>Selected originals, 1993–1998.</p></div>
         </section><nav class="next-stop shell" aria-label="Continue the guided tour">
-          <a href="#ai"><span class="micro">Up next · 05 / 06</span><strong>AI in practice</strong><span class="next-description">From brief to human review</span><span class="next-arrow" aria-hidden="true">→</span></a>
+          <a href="#ai"><span class="micro">Up next · 05 / 06</span><strong>AI in practice</strong><span class="next-description">From brief to human review<span class="next-action">Open next chapter</span></span><span class="next-arrow" aria-hidden="true">→</span></a>
         </nav></div></section>
 
     <section class="scene ai-scene" id="ai" data-chapter="Applied AI" aria-labelledby="ai-title" data-title="Applied AI practice — John Cota">
@@ -408,7 +326,7 @@
           <div class="ai-cotaform-copy"><h2 id="ai-cotaform-title">The same thinking.<br>In everyday practice.</h2><p>At COTAFORM, I bring brand and creative leadership to practical AI adoption, workflow automation and training.</p><a class="ai-cotaform-link" href="https://cotaform.com/">Explore COTAFORM <span aria-hidden="true">↗</span></a></div>
         </aside>
         <nav class="next-stop shell" aria-label="Continue the guided tour">
-          <a href="#about"><span class="micro">Up next · 06 / 06</span><strong>Meet John</strong><span class="next-description">About me and ways to connect</span><span class="next-arrow" aria-hidden="true">→</span></a>
+          <a href="#about"><span class="micro">Up next · 06 / 06</span><strong>Meet John</strong><span class="next-description">About me and ways to connect<span class="next-action">Open next chapter</span></span><span class="next-arrow" aria-hidden="true">→</span></a>
         </nav>
       </div>
     </section>
