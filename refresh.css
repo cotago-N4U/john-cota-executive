@@ -829,3 +829,40 @@ body { overflow-x:clip; background:var(--story-night); color:var(--story-ink); }
   .tour-card:focus-visible,.next-stop>a:focus-visible { outline:2px solid Highlight; }
   .cover-copy .action-link,.tour-card,.next-stop>a { border:1px solid CanvasText; }
 }
+
+
+/* 2026-12-04 contrast corrections for the editorial case openers */
+.partnership-scene .case-heading {
+  position:relative; z-index:2; align-self:center; width:auto; max-width:860px;
+  margin:0 -3vw 0 0; padding:0; border:0; border-radius:0; background:none;
+  box-shadow:none; backdrop-filter:none;
+}
+.partnership-scene .case-heading .eyebrow,
+.brand-scene .case-heading .eyebrow {
+  display:flex; width:fit-content; max-width:100%; margin:0 0 clamp(1.2rem,2.2vw,2rem);
+  padding:0 0 0 .9rem; border:0; border-left:3px solid var(--story-lime);
+  border-radius:0; background:none; color:var(--story-lime);
+  font-size:.7rem; font-weight:600; letter-spacing:.1em; line-height:1.4; text-transform:uppercase;
+}
+.partnership-scene .case-heading h1,
+.brand-scene .case-heading h1 { color:var(--story-ink); }
+.partnership-scene .case-heading h1 em,
+.brand-scene .case-heading h1 em { color:var(--story-lime); font-style:normal; }
+.partnership-scene .case-lead,
+.brand-scene .case-lead { max-width:47ch; margin:0; color:#c1cbdd; font-size:clamp(1rem,1.25vw,1.23rem); line-height:1.65; }
+.partnership-scene .case-heading .role-line>div,
+.brand-scene .case-heading .role-line>div {
+  border-color:#34415f; background:#141d31; box-shadow:inset 0 1px #ffffff08;
+}
+.partnership-scene .case-heading .role-line dt,
+.brand-scene .case-heading .role-line dt { color:var(--story-lime); }
+.partnership-scene .case-heading .role-line dd,
+.brand-scene .case-heading .role-line dd { color:#dce3ef; }
+
+/* Let the L.A. Care guide cover read as a designed spread, not a blank page crop. */
+.standards-plate .spread-secondary { top:9%; right:5%; width:56%; height:47%; transform:rotate(-4deg); }
+.standards-plate .spread-secondary img { object-position:center 7%; transform:none; }
+
+@media (max-width:760px) {
+  .standards-plate .spread-secondary { top:8%; right:4%; width:60%; height:49%; }
+}
